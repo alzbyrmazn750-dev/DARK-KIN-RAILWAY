@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+node_modules/
+session/
+session*/
+session-*/
+session_*/
+**/creds.json
+*.zip
+*.bak
+*.bak*
+*.backup
+*.old
+*.log
+venv/
