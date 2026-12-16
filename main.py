@@ -90,7 +90,14 @@ def on_message(client, message):
 if __name__ == "__main__":
     print(f"⚜ بدء تشغيل {BOT_NAME}...")
     print(f"📱 رقم البوت: {PHONE_NUMBER}")
-    print("🔑 سيظهر رمز اقتران مكون من 8 خانات في السجلات (Logs)...")
+    print("🔑 جاري طلب رمز الاقتران (8 خانات)...")
     print("📲 افتح واتساب ← الأجهزة المرتبطة ← ربط جهاز ← الربط برقم الهاتف")
 
+    # طلب رمز الاقتران (Pairing Code)
     client.connect()
+
+    # محاولة استدعاء دالة الاقتران (حسب إصدار Neonize)
+    try:
+        client.pair_code(PHONE_NUMBER)
+    except Exception as e:
+        print(f"⚠️ تنبيه: {e}")
