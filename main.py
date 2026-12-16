@@ -93,11 +93,13 @@ if __name__ == "__main__":
     print("🔑 جاري طلب رمز الاقتران (8 خانات)...")
     print("📲 افتح واتساب ← الأجهزة المرتبطة ← ربط جهاز ← الربط برقم الهاتف")
 
-    # طلب رمز الاقتران (Pairing Code)
-    client.connect()
-
-    # محاولة استدعاء دالة الاقتران (حسب إصدار Neonize)
     try:
-        client.pair_code(PHONE_NUMBER)
+        code = client.pair_code(PHONE_NUMBER)
+        print(f"✅ رمز الاقتران الخاص بك: {code}")
+        client.connect()
+    except AttributeError:
+        print("⚠️ pair_code غير متوفرة في هذا الإصدار. سيتم استخدام QR...")
+        client.connect()
     except Exception as e:
-        print(f"⚠️ تنبيه: {e}")
+        print(f"⚠️ خطأ: {e}")
+        client.connect()
