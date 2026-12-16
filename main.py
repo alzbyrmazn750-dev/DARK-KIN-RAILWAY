@@ -81,11 +81,17 @@ if __name__ == "__main__":
     print(f"⚜ بدء تشغيل {BOT_NAME}...")
     print(f"📱 رقم البوت: {PHONE_NUMBER}")
     print("🔑 جاري طلب رمز الاقتران (8 خانات)...")
-    print("📲 افتح واتساب ← الأجهزة المرتبطة ← ربط جهاز ← الربط برقم الهاتف")
 
-    print("📋 الدوال المتاحة في client:")
-    for name in dir(client):
-        if not name.startswith("_"):
-            print(f"   - {name}")
+    # ═══ الدالة الصحيحة في Neonize هي PairPhone ═══
+    from neonize.proto.waCommon_pb2 import ClientName
+
+    code = client.PairPhone(
+        PHONE_NUMBER,
+        show_push_notification=True,
+        client_name=ClientName.LINUX,
+    )
+    print(f"✅ رمز الاقتران الخاص بك: {code}")
+    print("📲 افتح واتساب ← الأجهزة المرتبطة ← ربط جهاز ← الربط برقم الهاتف")
+    print("⏳ أدخل الكود أعلاه في واتساب خلال دقيقة...")
 
     client.connect()
