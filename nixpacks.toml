@@ -1,5 +1,5 @@
 [phases.setup]
-nixPkgs = ["python312", "file", "libmagic", "gcc", "gnumake", "pkg-config"]
+nixPkgs = ["python312", "file", "gcc", "gnumake", "pkg-config"]
 
 [phases.install]
 cmds = ["pip install -r requirements.txt"]
