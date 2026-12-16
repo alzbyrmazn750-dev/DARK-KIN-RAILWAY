@@ -94,7 +94,7 @@ if __name__ == "__main__":
     print("📲 افتح واتساب ← الأجهزة المرتبطة ← ربط جهاز ← الربط برقم الهاتف")
 
     try:
-        code = client.PairPhone(PHONE_NUMBER, show_push_notification=True)
+        code = client.PairPhone(PHONE_NUMBER, show_push_notification=False)
         print(f"✅ رمز الاقتران الخاص بك: {code}")
     except Exception as e:
         print(f"⚠️ خطأ في طلب الكود: {e}")

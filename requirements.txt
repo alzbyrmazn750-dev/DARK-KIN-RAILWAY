@@ -1,1 +1,1 @@
-neonize>=0.4.0
+neonize @ git+https://github.com/krypton-byte/neonize.git
