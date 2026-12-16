@@ -1,5 +1,0 @@
-[phases.setup]
-nixPkgs = ["python312", "file", "gcc", "gnumake", "pkg-config"]
-
-[phases.install]
-cmds = ["pip install -r requirements.txt"]
