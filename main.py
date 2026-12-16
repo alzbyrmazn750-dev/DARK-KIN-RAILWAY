@@ -83,5 +83,9 @@ if __name__ == "__main__":
     print("🔑 جاري طلب رمز الاقتران (8 خانات)...")
     print("📲 افتح واتساب ← الأجهزة المرتبطة ← ربط جهاز ← الربط برقم الهاتف")
 
-    # الحل الصحيح في Neonize: تمرير رقم الهاتف إلى connect()
-    client.connect(phone_number=PHONE_NUMBER)
+    print("📋 الدوال المتاحة في client:")
+    for name in dir(client):
+        if not name.startswith("_"):
+            print(f"   - {name}")
+
+    client.connect()
