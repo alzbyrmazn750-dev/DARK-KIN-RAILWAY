@@ -83,7 +83,7 @@ if __name__ == "__main__":
     print("🔑 جاري طلب رمز الاقتران (8 خانات)...")
 
     # ═══ الدالة الصحيحة في Neonize هي PairPhone ═══
-    from neonize.proto.waCommon_pb2 import ClientName
+    from neonize.proto.waCommon.WACommon_pb2 import ClientName
 
     code = client.PairPhone(
         PHONE_NUMBER,
