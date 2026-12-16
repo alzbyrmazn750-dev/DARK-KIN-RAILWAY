@@ -114,7 +114,9 @@ async function startBot() {
         if (!reconnectTimer) reconnectTimer = setTimeout(() => { reconnectTimer=null; startBot(); }, 5000);
       }
     });
-    socket.ev.on('messages.upsert', async ({messages,type}) => {
+socket.ev.on('messages.upsert', async ({messages,type}) => {
+      console.log('📩 حدث رسائل:', type, 'عدد الرسائل:', messages?.length || 0);
+      if (type !== 'notify') return;
       if (type !== 'notify') return;
       for (const msg of messages || []) try { await handleMessage(msg); } catch(e) { console.error('خطأ رسالة:',e.message); }
     });
