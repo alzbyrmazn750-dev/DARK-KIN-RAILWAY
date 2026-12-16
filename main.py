@@ -84,15 +84,12 @@ if __name__ == "__main__":
     print("🔑 جاري طلب رمز الاقتران (8 خانات)...")
     print("📲 افتح واتساب ← الأجهزة المرتبطة ← ربط جهاز ← الربط برقم الهاتف")
 
-    # ═══ الطريقة الصحيحة في Neonize الحديثة ═══
-    # نطلب الكود قبل connect، مع تمرير المعامل الصحيح
-    try:
-        code = client.PairPhone(
-            PHONE_NUMBER,
-            show_push_notification=True,
-        )
-        print(f"✅ رمز الاقتران الخاص بك: {code}")
-    except Exception as e:
-        print(f"⚠️ خطأ: {e}")
+    # في الإصدار الأحدث من Neonize، نمرر pairphone إلى connect
+    def get_pair_code():
+        try:
+            code = client.PairPhone(PHONE_NUMBER, show_push_notification=True)
+            print(f"✅ رمز الاقتران الخاص بك: {code}")
+        except Exception as e:
+            print(f"⚠️ خطأ: {e}")
 
-    client.connect()
+    client.connect(pairphone=get_pair_code)
