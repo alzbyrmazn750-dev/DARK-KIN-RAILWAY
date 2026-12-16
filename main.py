@@ -29,41 +29,34 @@ def on_message(client, message):
     if not text:
         return
 
-    # 1) الألغاز (بالاقتباس فقط)
     riddle_reply = handle_riddle_message(client, message, text)
     if riddle_reply is not None:
         client.reply_message(riddle_reply, message)
         return
 
-    # 2) القائمة الرئيسية
     if text in (".menu", "القائمة", "menu", "قائمة"):
         client.reply_message(build_main_menu(), message)
         return
 
-    # 3) اختيار قسم (01 - 12)
     if text in MENU_SECTIONS:
         client.reply_message(MENU_SECTIONS[text], message)
         return
 
-    # 4) الردود التلقائية العامة
     general_reply = get_general_reply(text)
     if general_reply:
         client.reply_message(general_reply, message)
         return
 
-    # 5) الردود التلقائية: الزواج
     marriage_reply = get_marriage_reply(text)
     if marriage_reply:
         client.reply_message(marriage_reply, message)
         return
 
-    # 6) الردود التلقائية: الإيموجي
     emoji_reply = get_emoji_reply(text)
     if emoji_reply:
         client.reply_message(emoji_reply, message)
         return
 
-    # 7) طلب لغز
     if text == "لغز":
         riddle = random.choice(RIDDLES)
         chat = str(message.Info.MessageSource.Chat)
@@ -75,12 +68,10 @@ def on_message(client, message):
         )
         return
 
-    # 8) نكتة
     if text in (".نكتة", "نكتة", "joke"):
         client.reply_message(get_random_joke(), message)
         return
 
-    # 9) الأوامر
     if text.startswith(PREFIX):
         cmd = text[len(PREFIX):].split()[0].lower()
         dispatch(client, message, cmd, text)
@@ -93,10 +84,15 @@ if __name__ == "__main__":
     print("🔑 جاري طلب رمز الاقتران (8 خانات)...")
     print("📲 افتح واتساب ← الأجهزة المرتبطة ← ربط جهاز ← الربط برقم الهاتف")
 
+    # ═══ الطريقة الصحيحة في Neonize الحديثة ═══
+    # نطلب الكود قبل connect، مع تمرير المعامل الصحيح
     try:
-        code = client.PairPhone(PHONE_NUMBER, show_push_notification=False)
+        code = client.PairPhone(
+            PHONE_NUMBER,
+            show_push_notification=True,
+        )
         print(f"✅ رمز الاقتران الخاص بك: {code}")
     except Exception as e:
-        print(f"⚠️ خطأ في طلب الكود: {e}")
+        print(f"⚠️ خطأ: {e}")
 
     client.connect()
